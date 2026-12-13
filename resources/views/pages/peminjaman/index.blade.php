@@ -43,7 +43,7 @@
         <section class="loan-code-card" data-permission="peminjaman.find-by-kode,peminjaman.show" aria-label="Cari pinjaman aktif berdasarkan kode">
             <span class="loan-code-icon"><i class="fas fa-barcode" aria-hidden="true"></i></span>
             <div><strong>Pencarian peminjaman aktif</strong><p>Masukkan kode inventaris untuk membuka transaksi yang belum dikembalikan.</p></div>
-            <div class="loan-code-controls"><input id="loan-code-search" type="text" placeholder="Contoh: INV/SMKUN/0001" aria-label="Kode inventaris"><button type="button" id="loan-code-find" data-permission="peminjaman.find-by-kode">Cari transaksi</button></div>
+            <div class="loan-code-controls"><input id="loan-code-search" type="text" placeholder="Contoh: {{ \App\Support\InventarisKode::awalan() }}0001" aria-label="Kode inventaris"><button type="button" id="loan-code-find" data-permission="peminjaman.find-by-kode">Cari transaksi</button></div>
         </section>
 
         <section class="master-card">

@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InventarisLabelController;
+use App\Http\Controllers\KritikSaranFormController;
 use App\Http\Controllers\PeminjamanReceiptController;
+use App\Http\Controllers\PengaturanController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman untuk pengunjung yang belum masuk.
@@ -10,6 +12,12 @@ Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store']);
 });
+
+// Form kritik & saran di halaman login, terbuka untuk siapa saja.
+Route::post('/kritik-saran', KritikSaranFormController::class)->middleware('throttle:5,1')->name('kritik-saran.store');
+
+// Logo unggahan; dipakai halaman login sehingga terbuka untuk tamu.
+Route::get('/logo', [PengaturanController::class, 'logo'])->name('logo');
 
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
 
@@ -33,6 +41,8 @@ Route::middleware('auth')->group(function (): void {
     Route::view('/user/{user}', 'pages.user.show')->middleware('permission:user.show')->name('user.show');
     Route::view('/role-permission', 'pages.role.index')->middleware('permission:role.index')->name('role.index');
     Route::view('/role-permission/{role}', 'pages.role.show')->middleware('permission:role.show')->name('role.show');
+    Route::get('/pengaturan', [PengaturanController::class, 'edit'])->middleware('permission:pengaturan.index')->name('pengaturan');
+    Route::post('/pengaturan', [PengaturanController::class, 'update'])->middleware('permission:pengaturan.update')->name('pengaturan.update');
     Route::view('/usulan-saran', 'pages.usulan.index')->middleware('permission:kritik-saran.index')->name('usulan');
     Route::view('/usulan-saran/{kritikSaran}', 'pages.usulan.show')->middleware('permission:kritik-saran.show')->name('usulan.show');
 

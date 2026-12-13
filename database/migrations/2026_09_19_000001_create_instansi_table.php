@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('instansi', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->string('nama', 20)->unique();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('instansi')) {
+            Schema::create('instansi', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->string('nama', 20)->unique();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cetak Label - {{ $inventaris->nama }}</title>
+    <link rel="icon" href="{{ \App\Models\Pengaturan::logoUrl() }}">
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
     <style>
         @page { size: A4 portrait; margin: 8mm; }
@@ -17,87 +18,66 @@
             margin: 0 auto 8mm;
         }
         .label-card {
-            display: grid;
-            grid-template-rows: 3.5mm 5.6mm 8mm 7.9mm;
+            display: flex;
+            flex-direction: column;
             width: 62mm;
             height: 26mm;
-            padding: 0;
             overflow: hidden;
-            border: .2mm solid #94a3b8;
-            border-top: .8mm solid #1d4ed8;
-            border-radius: 1mm;
+            border: .3mm solid #3e4095;
+            border-radius: 1.8mm;
             background: #fff;
             color: #0f172a;
             font-family: Arial, Helvetica, sans-serif;
             box-sizing: border-box;
             break-inside: avoid;
         }
-        .label-brand {
+        .label-header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 1mm;
+            gap: 1.8mm;
+            height: 8.6mm;
+            flex: none;
             padding: 0 1.8mm;
-            background: #e0e7ff;
-            color: #1e3a8a;
-            font-size: 5.6pt;
-            font-weight: 800;
-            letter-spacing: .07em;
-            line-height: 1;
+            border-bottom: .7mm solid #fef114;
+            background: #3e4095;
+            color: #fff;
+            line-height: 1.2;
             white-space: nowrap;
         }
-        .label-brand span:last-child { color: #475569; font-weight: 700; letter-spacing: 0; }
-        .label-name {
-            display: -webkit-box;
-            margin: 0;
-            overflow: hidden;
-            padding: .5mm 1.8mm 0;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-            color: #0f172a;
-            font-size: 7.2pt;
-            font-weight: 700;
-            line-height: 1.08;
-            text-align: left;
-        }
-        .label-barcode {
+        .label-header img { flex: none; width: 9.2mm; padding: .35mm .5mm; border-radius: 1mm; background: #fff; }
+        .label-header div { flex: 1; margin-right: 11mm; text-align: center; }
+        .label-header strong { display: block; font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; }
+        .label-header span { display: block; font-size: 5.4pt; letter-spacing: .03em; opacity: .9; }
+        .label-body {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            padding: 0 1.8mm;
-        }
-        .label-barcode svg { display: block; width: 100%; max-width: 100%; height: 7.5mm; margin: 0 auto; }
-        .label-footer {
-            display: flex;
+            flex: 1;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-width: 0;
-            padding: .3mm 1.8mm;
-            background: #eff6ff;
+            justify-content: space-evenly;
+            min-height: 0;
+            padding: .4mm 2mm;
             text-align: center;
+        }
+        .label-name {
+            margin: 0;
+            overflow-wrap: anywhere;
+            font-size: 8.4pt;
+            font-weight: 700;
+            line-height: 1.12;
         }
         .label-code {
             width: 100%;
             margin: 0;
-            color: #0f172a;
-            font-size: 6.1pt;
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: .025em;
-            text-align: center;
-        }
-        .label-meta {
-            max-width: 100%;
-            margin: .3mm 0 0;
-            overflow: hidden;
-            color: #475569;
-            font-size: 5.1pt;
-            line-height: 1;
-            text-overflow: ellipsis;
-            text-align: center;
-            white-space: nowrap;
+            padding: .7mm 1mm;
+            border-radius: 1mm;
+            background: #eef0fb;
+            color: #3e4095;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 7.2pt;
+            font-weight: 700;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+            box-sizing: border-box;
         }
         @media screen {
             .label-sheet { padding: 6mm; box-sizing: content-box; border: 1px solid #e2e8f0; box-shadow: 0 12px 32px rgba(15, 23, 42, .08); background: #fff; }
@@ -116,28 +96,37 @@
 <body class="min-h-screen bg-slate-100 p-6 font-sans text-slate-700 antialiased">
     <div class="no-print mb-6 flex items-center justify-center gap-4">
         <span class="text-sm font-semibold text-slate-600">{{ $labels->count() }} label · {{ $labels->chunk(30)->count() }} lembar A4</span>
-        <button type="button" onclick="window.print()" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Cetak label</button>
+        <button type="button" onclick="window.print()" style="padding:.3rem .7rem;border-radius:.5rem;font-size:.78rem" class="bg-indigo-600 font-semibold text-white shadow-sm hover:bg-indigo-700">Cetak label</button>
     </div>
     <main class="sheet-scroll">
         @foreach ($labels->chunk(30) as $sheet)
             <div class="label-sheet" aria-label="Lembar label {{ $loop->iteration }}">
                 @foreach ($sheet as $label)
                     <article class="label-card">
-                        <div class="label-brand">
-                            <span>SMK ANNUR · INVENTARIS</span>
-                            <span>{{ sprintf('%02d / %02d', $loop->parent->index * 30 + $loop->iteration, $labels->count()) }}</span>
+                        <div class="label-header">
+                            <img src="{{ \App\Models\Pengaturan::logoUrl() }}" alt="">
+                            <div><strong>Inventaris</strong><span>SMK ANNUR BULULAWANG</span></div>
                         </div>
-                        <p class="label-name">{{ $label['nama'] }}</p>
-                        <div class="label-barcode">{!! $label['barcode'] !!}</div>
-                        <div class="label-footer">
+                        <div class="label-body">
+                            <p class="label-name">{{ $label['nama'] }}</p>
                             <p class="label-code">{{ $label['kode'] }}</p>
-                            <p class="label-meta">{{ $inventaris->lokasi->nama }} · {{ $inventaris->masuk->format('m/Y') }}</p>
                         </div>
                     </article>
                 @endforeach
             </div>
         @endforeach
     </main>
-    <script>window.addEventListener('load', function () { window.print(); });</script>
+    <script>
+        window.addEventListener('load', function () {
+            // Nama panjang dikecilkan sampai muat dua baris (paling kecil 5pt, setelah itu boleh lebih dari dua baris).
+            document.querySelectorAll('.label-name').forEach(function (name) {
+                for (let size = 8.4; name.offsetHeight > 27 && size > 5; size -= 0.2) {
+                    name.style.fontSize = (size - 0.2) + 'pt';
+                }
+            });
+
+            window.print();
+        });
+    </script>
 </body>
 </html>

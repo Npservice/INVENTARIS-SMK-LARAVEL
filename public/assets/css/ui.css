@@ -465,3 +465,70 @@ body.inventory-modal-open{overflow:hidden}
 @media(max-width:540px){.inventory-filter-card{padding:1rem}.inventory-filter-grid{grid-template-columns:1fr}.inventory-filter-heading{align-items:flex-start}.inventory-detail-grid{grid-template-columns:1fr}.inventory-detail-head,.inventory-detail-body,.inventory-detail-actions{padding:1.1rem}}
 @media(min-height:900px){.inventory-modal-panel:not(.role-modal-panel){overflow:visible}}
 [data-permission]:not(.permission-allowed){display:none!important}
+
+/* Halaman masuk */
+.auth-page,.auth-page *{box-sizing:border-box}
+.auth-page{margin:0}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:#f1f5f9;color:#334155;font-family:ui-sans-serif,system-ui,sans-serif}
+.auth-card{width:100%;max-width:24rem;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:2rem;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.auth-brand{text-align:center;margin-bottom:1.5rem}
+.auth-logo{width:7rem;height:auto}
+.auth-brand h1{margin:.875rem 0 .25rem;font-size:1.25rem;color:#0f172a}
+.auth-brand p{margin:0;font-size:.875rem;color:#64748b}
+.auth-form{display:flex;flex-direction:column;gap:1rem}
+.auth-form label{display:block;font-size:.875rem;font-weight:600}
+.auth-form input:not([type=checkbox]),.auth-form textarea{display:block;width:100%;margin-top:.375rem;padding:.75rem .875rem;border:1px solid #cbd5e1;border-radius:.625rem;font-weight:400;background:#fff}
+.auth-form textarea{resize:vertical}
+.auth-form input:focus,.auth-form textarea:focus{outline:2px solid #6366f1;outline-offset:1px}
+.auth-form .auth-remember{display:flex;align-items:center;gap:.5rem;font-weight:400;color:#64748b}
+.auth-form button{border:0;border-radius:.625rem;padding:.8rem;background:#4f46e5;color:#fff;font-weight:700}
+.auth-form button:hover{background:#4338ca}
+.auth-tab-input{position:absolute;opacity:0;pointer-events:none}
+.auth-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-bottom:1.5rem;padding:.25rem;border-radius:.75rem;background:#f1f5f9}
+.auth-tabs::before{content:"";position:absolute;top:.25rem;bottom:.25rem;left:.25rem;width:calc(50% - .25rem);border-radius:.5rem;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.12);transition:transform .25s ease}
+.auth-tabs label{position:relative;padding:.55rem;text-align:center;font-size:.875rem;font-weight:600;color:#64748b;cursor:pointer}
+#tab-saran:checked~.auth-tabs::before{transform:translateX(100%)}
+#tab-login:checked~.auth-tabs label[for=tab-login],#tab-saran:checked~.auth-tabs label[for=tab-saran]{color:#4f46e5}
+#tab-login:focus-visible~.auth-tabs,#tab-saran:focus-visible~.auth-tabs{outline:2px solid #6366f1;outline-offset:2px}
+.auth-panel{display:none}
+#tab-login:checked~.auth-panel-login{display:block;animation:auth-slide-left .25s ease}
+#tab-saran:checked~.auth-panel-saran{display:block;animation:auth-slide-right .25s ease}
+@keyframes auth-slide-left{from{opacity:0;transform:translateX(-1.5rem)}}
+@keyframes auth-slide-right{from{opacity:0;transform:translateX(1.5rem)}}
+@media(prefers-reduced-motion:reduce){.auth-panel,.auth-tabs::before{animation:none!important;transition:none}}
+.auth-alert{margin:0 0 1rem;padding:.75rem 1rem;border-radius:.625rem;font-size:.875rem}
+.auth-alert-error{background:#fef2f2;color:#dc2626}
+.auth-alert-success{background:#ecfdf5;color:#047857}
+
+/* Semua tombol berukuran kecil (setara btn-sm) */
+.inventory-button-primary,.inventory-button-secondary,.inventory-header-button,.master-add-button,.master-dialog-actions button,
+.loan-code-controls button,.loan-detail-actions a,.loan-detail-actions button,.loan-action-primary,.loan-action-secondary,.loan-action-danger,
+.dashboard-hero-actions a,.inventory-show-actions a,.inventory-show-actions button,.inventory-care-heading .inventory-care-add,
+.inventory-detail-actions button,.warehouse-stock-button,.auth-form button,.swal2-styled{min-height:31px!important;padding:.3rem .7rem!important;border-radius:.5rem!important;font-size:.78rem!important;line-height:1.3!important}
+.inventory-modal-close,.master-dialog-close,.master-icon-button,.master-pagination button,.inventory-detail-head button,
+.inventory-detail-button,.inventory-label-button,.inventory-row-delete{width:28px!important;height:28px!important;min-height:0!important;border-radius:.5rem!important;font-size:.75rem!important}
+
+/* Modal jumlah label */
+.label-count-dialog{box-sizing:border-box;width:18rem;margin:auto;padding:1.25rem;border:0;border-radius:.75rem;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.label-count-dialog::backdrop{background:rgba(15,23,42,.5)}
+.label-count-dialog label{display:block;margin-bottom:.5rem;font-weight:700;color:#0f172a}
+.label-count-dialog input{box-sizing:border-box;width:100%;padding:.4rem .6rem;border:1px solid #cbd5e1;border-radius:.5rem}
+.label-count-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem}
+
+/* Halaman pengaturan */
+.pengaturan-card{max-width:36rem;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.5rem}
+.pengaturan-card form{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem}
+.pengaturan-card .inventory-field{width:100%}
+.pengaturan-card small{color:#64748b;font-size:.75rem}
+.pengaturan-logo{display:flex;align-items:center;gap:1rem;width:100%}
+.pengaturan-logo img{width:6rem;height:auto;flex:none}
+
+/* Footer selalu di dasar layar walau isi halaman pendek */
+.app-shell{display:flex;flex-direction:column;min-height:100vh}
+.app-shell>main,.app-shell>footer{box-sizing:border-box;width:100%}
+.app-shell>footer{margin-top:auto}
+.auth-page{flex-direction:column;gap:1rem}
+.auth-footer{font-size:.75rem;color:#94a3b8;text-align:center}
+.powered-logo{display:inline-block;width:auto;height:1.25rem;margin:0 .15rem 0 .35rem;vertical-align:middle}
+.app-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.powered-link,.powered-link:hover{color:inherit;text-decoration:none}.powered-link:hover{color:#4f46e5}

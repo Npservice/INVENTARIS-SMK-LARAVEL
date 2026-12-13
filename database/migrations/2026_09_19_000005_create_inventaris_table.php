@@ -11,20 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('inventaris', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->string('nama', 40);
-            $table->foreignUuid('jenis_id')->constrained('jenis')->restrictOnDelete();
-            $table->string('kode_invt', 20)->unique();
-            $table->foreignUuid('lokasi_id')->constrained('lokasi')->restrictOnDelete();
-            $table->date('masuk');
-            $table->string('kondisi', 10);
-            $table->foreignUuid('pendanaan_id')->constrained('pendanaan')->restrictOnDelete();
-            $table->unsignedInteger('jumlah')->default(1);
-            $table->decimal('harga_beli', 12, 2)->nullable();
-            $table->string('keterangan', 70)->nullable();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('inventaris')) {
+            Schema::create('inventaris', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->string('nama', 40);
+                $table->foreignUuid('jenis_id')->constrained('jenis')->restrictOnDelete();
+                $table->string('kode_invt', 20)->unique();
+                $table->foreignUuid('lokasi_id')->constrained('lokasi')->restrictOnDelete();
+                $table->date('masuk');
+                $table->string('kondisi', 10);
+                $table->foreignUuid('pendanaan_id')->constrained('pendanaan')->restrictOnDelete();
+                $table->unsignedInteger('jumlah')->default(1);
+                $table->decimal('harga_beli', 12, 2)->nullable();
+                $table->string('keterangan', 70)->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

@@ -7,6 +7,19 @@
         return;
     }
 
+    const labelDialog = document.getElementById('label-count-dialog');
+
+    // Tanya jumlah dulu, baru halaman cetak dibuka di tab baru.
+    $(document).on('click', '.inventory-label-button, .inventory-show-label', function (event) {
+        event.preventDefault();
+        labelDialog.querySelector('form').action = this.href;
+        const input = labelDialog.querySelector('input');
+        input.max = input.value = $(this).attr('data-jumlah') || 1;
+        labelDialog.showModal();
+    });
+    $(labelDialog).on('click', '[data-close-label-dialog]', function () { labelDialog.close(); });
+    $(labelDialog).on('submit', 'form', function () { setTimeout(function () { labelDialog.close(); }); });
+
     const apiUrl = $page.attr('data-api-url');
     const isShowPage = $page.is('#inventory-show-page');
     const $formModal = $('#inventory-modal');
@@ -392,6 +405,7 @@
                 rel: 'noopener noreferrer',
                 title: 'Cetak label',
             }).addClass('inventory-label-button')
+                .attr('data-jumlah', item.jumlah)
                 .attr('aria-label', 'Cetak label ' + (item.nama || 'barang'))
                 .append($('<i>').addClass('fas fa-barcode').attr('aria-hidden', 'true'))
         );
@@ -481,6 +495,7 @@
                 setDetail('masuk', formatDate(item.masuk));
                 setDetail('kondisi', item.kondisi);
                 setDetail('jumlah', item.jumlah);
+                $('.inventory-show-label').attr('data-jumlah', item.jumlah);
                 setDetail('harga_beli', formatMoney(item.harga_beli));
                 setDetail('keterangan', item.keterangan || '—');
                 $('#inventory-edit, #inventory-delete').prop('disabled', false);

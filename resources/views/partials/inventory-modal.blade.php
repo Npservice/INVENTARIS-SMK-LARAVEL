@@ -19,7 +19,7 @@
             <div class="inventory-form-grid">
                 <label class="inventory-field inventory-field-half">
                     <span>Kode inventaris</span>
-                    <input id="inventory-kode" type="text" value="Memuat kode..." readonly aria-describedby="inventory-kode-note">
+                    <input id="inventory-kode" type="text" value="Memuat kode..." readonly>
                 </label>
                 <label class="inventory-field inventory-field-half">
                     <span>Nama barang <b>*</b></span>
@@ -82,7 +82,6 @@
                     <textarea name="keterangan" rows="3" maxlength="70" placeholder="Catatan tambahan (maksimal 70 karakter)"></textarea>
                 </label>
             </div>
-            <p id="inventory-kode-note" class="inventory-modal-note"><i class="fas fa-info-circle" aria-hidden="true"></i> Kode ditetapkan otomatis saat data disimpan.</p>
             <p id="inventory-form-error" class="master-form-error" role="alert" hidden></p>
             <div class="inventory-modal-actions">
                 <button type="button" class="inventory-button-secondary" data-close-inventory-modal>Batal</button>

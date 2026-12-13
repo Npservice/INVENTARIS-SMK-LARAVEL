@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('lokasi', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('instansi_id')->constrained('instansi')->restrictOnDelete();
-            $table->string('nama', 20);
-            $table->boolean('is_gudang')->default(false);
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('lokasi')) {
+            Schema::create('lokasi', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->foreignUuid('instansi_id')->constrained('instansi')->restrictOnDelete();
+                $table->string('nama', 20);
+                $table->boolean('is_gudang')->default(false);
+                $table->timestamps();
+            });
+        }
     }
 
     /**

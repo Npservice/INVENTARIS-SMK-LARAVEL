@@ -3,26 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inventaris;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Milon\Barcode\Facades\DNS1DFacade as DNS1D;
 
 class InventarisLabelController extends Controller
 {
-    public function show(Inventaris $inventaris): View
+    public function show(Request $request, Inventaris $inventaris): View
     {
-        $inventaris->load('lokasi');
+        $inventaris->loadMissing('lokasi');
 
-        $labels = collect(range(1, $inventaris->jumlah))->map(fn () => [
+        $inventaris->loadMissing('lokasi');
+
+        // Paling banyak sejumlah barangnya.
+        $jumlahCetak = max(min($request->integer('cetak', $inventaris->jumlah), $inventaris->jumlah), 1);
+
+        $labels = collect(range(1, $jumlahCetak))->map(fn () => [
             'nama' => $inventaris->nama,
-            'kode' => $inventaris->kode_invt,
-            'keterangan_kode' => sprintf(
-                '%s/%s/%s/%s',
+            'kode' => sprintf(
+                '%s/%s/%s',
                 $inventaris->kode_invt,
-                $inventaris->masuk->format('m'),
-                $inventaris->masuk->format('Y'),
+                $inventaris->masuk->format('m/Y'),
                 str_replace(' ', '', $inventaris->lokasi->nama),
             ),
-            'barcode' => DNS1D::getBarcodeSVG($inventaris->kode_invt, 'C128'),
         ]);
 
         return view('pages.inventaris.label', [

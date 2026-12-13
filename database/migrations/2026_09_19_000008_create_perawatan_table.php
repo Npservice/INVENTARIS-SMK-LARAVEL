@@ -11,16 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('perawatan', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->foreignUuid('inventaris_id')->constrained('inventaris')->restrictOnDelete();
-            $table->foreignUuid('user_id')->constrained('users')->restrictOnDelete();
-            $table->date('tanggal_perawatan');
-            $table->string('status_perawatan', 20);
-            $table->decimal('biaya', 12, 2)->nullable();
-            $table->string('keterangan', 70)->nullable();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('perawatan')) {
+            Schema::create('perawatan', function (Blueprint $table) {
+                $table->uuid('id')->primary();
+                $table->foreignUuid('inventaris_id')->constrained('inventaris')->restrictOnDelete();
+                $table->foreignUuid('user_id')->constrained('users')->restrictOnDelete();
+                $table->date('tanggal_perawatan');
+                $table->string('status_perawatan', 20);
+                $table->decimal('biaya', 12, 2)->nullable();
+                $table->string('keterangan', 70)->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

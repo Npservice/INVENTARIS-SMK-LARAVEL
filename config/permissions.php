@@ -18,4 +18,5 @@ return [
     'kritik-saran' => ['index', 'show', 'destroy'],
     'role' => ['select', 'index', 'show', 'store', 'update', 'destroy'],
     'permission' => ['index'],
+    'pengaturan' => ['index', 'update'],
 ];
